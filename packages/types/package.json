@@ -1,0 +1,18 @@
+{
+  "name": "@el-secreto/types",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Tipos de dominio compartilhados entre a landing page e o aplicativo.",
+  "type": "module",
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "test": "echo \"no tests in @el-secreto/types\" && exit 0",
+    "clean": "rm -rf dist"
+  }
+}

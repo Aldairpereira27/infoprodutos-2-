@@ -1,0 +1,26 @@
+{
+  "name": "@el-secreto/config",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Configuracao comercial centralizada e leitura validada de variaveis de ambiente.",
+  "type": "module",
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "clean": "rm -rf dist"
+  },
+  "dependencies": {
+    "@el-secreto/types": "workspace:*",
+    "@el-secreto/validation": "workspace:*"
+  },
+  "devDependencies": {
+    "@types/node": "^26.1.2",
+    "vitest": "^4.1.10"
+  }
+}
