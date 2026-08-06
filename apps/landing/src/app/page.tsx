@@ -1,8 +1,11 @@
 import { bonuses, landingPageContent } from '@el-secreto/content';
 import { Container, PriceTag } from '@el-secreto/ui';
 import { CheckoutCta } from '../components/CheckoutCta';
+import { OfferViewTracker } from '../components/OfferViewTracker';
 import { PageViewTracker } from '../components/PageViewTracker';
 import { formattedOfferPrice, offer } from '../lib/offer';
+
+const OFFER_SECTION_ID = 'offer-section';
 
 /**
  * Landing page placeholder. Copy, design e secoes finais serao definidos
@@ -23,6 +26,7 @@ export default function LandingPage() {
   return (
     <main className="min-h-screen bg-white pb-16 text-neutral-900">
       <PageViewTracker path="/" />
+      <OfferViewTracker offerSlug={offer.productSlug} targetId={OFFER_SECTION_ID} />
 
       <Container>
         <section className="pt-12 text-center sm:pt-20" aria-labelledby="hero-heading">
@@ -68,6 +72,7 @@ export default function LandingPage() {
         </section>
 
         <section
+          id={OFFER_SECTION_ID}
           className="mt-12 rounded-xl border border-rose-200 bg-rose-50 p-6 text-center"
           aria-labelledby="offer-heading"
         >

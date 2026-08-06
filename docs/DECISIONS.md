@@ -5,6 +5,62 @@ topo. Nunca apague entradas existentes — apenas adicione.
 
 ---
 
+## 2026-08-06 — `offer_view` disparado via `IntersectionObserver` observando por `id` de DOM
+
+**Decisão:** `OfferViewTracker` (`apps/landing/src/components/OfferViewTracker.tsx`) é um
+componente client "sentinela" (retorna `null`, mesmo padrão de `PageViewTracker`) que localiza
+a seção de oferta via `document.getElementById(targetId)` e observa via `IntersectionObserver`
+(`threshold: 0.5`), disparando `offer_view` uma única vez e desconectando o observer em
+seguida.
+
+**Motivo:** manter a página (`app/page.tsx`) como Server Component, sem precisar convertê-la
+inteira em client component só para usar um hook com `ref`. Observar por `id` em vez de receber
+um `ref` via prop evita acoplar a árvore de componentes ao tracker, seguindo o mesmo padrão já
+usado por `PageViewTracker`/`CheckoutCta`.
+
+**Alternativas consideradas:** converter `page.tsx` inteiro em client component com um hook de
+`ref` (rejeitado — perderia renderização server-side da página sem necessidade); disparar
+`offer_view` na montagem sem observar viewport real (rejeitado — não corresponde à semântica do
+evento, que deve refletir visibilidade real da seção de oferta).
+
+---
+
+## 2026-08-06 — Indexação da landing (`robots`/`sitemap`) condicionada a `NEXT_PUBLIC_APP_ENV=production`
+
+**Decisão:** tanto a meta tag `robots` (`app/layout.tsx`) quanto `app/robots.ts` só liberam
+indexação (`index: true`, `allow: '/'`) quando `NEXT_PUBLIC_APP_ENV === 'production'`; em
+qualquer outro valor (`development`, `staging`), a página é servida com `noindex, nofollow` e
+`Disallow: /`. `apps/member-app` bloqueia indexação sempre, independente de ambiente.
+
+**Motivo:** a landing ainda contém copy `[PLACEHOLDER]` (Fase 1 do roadmap não concluída) — um
+ambiente de staging acessível publicamente antes da revisão final de copy/jurídico não deve ser
+indexado por buscadores. `member-app` é um produto autenticado, sem motivo para nunca ser
+indexado.
+
+**Alternativas consideradas:** liberar indexação sempre e controlar isso apenas por
+configuração de infraestrutura/deploy (rejeitado — o roadmap ainda não definiu domínio/deploy,
+então a garantia deve existir no código da aplicação, não depender de configuração externa
+futura).
+
+---
+
+## 2026-08-06 — Verificação de acessibilidade automatizada com `@axe-core/playwright` no e2e
+
+**Decisão:** `apps/landing/e2e/accessibility.spec.ts` roda `AxeBuilder` (tags `wcag2a` +
+`wcag2aa`) contra a landing page e falha o teste se houver qualquer violação.
+
+**Motivo:** transforma a exigência de "acessibilidade não é extra" (`AGENTS.md`, seção 4) em um
+check automatizado e repetível a cada mudança, em vez de depender de revisão manual pontual.
+Nesta fundação a checagem já passa sem violações (a estrutura semântica — landmarks,
+hierarquia de headings, `aria-labelledby`, foco visível nos botões — já atendia a linha de base
+WCAG 2A/2AA antes desta mudança).
+
+**Alternativas consideradas:** revisão manual única documentada em texto (rejeitado — não
+protege contra regressões futuras); ferramenta de CI externa (fora de escopo — nenhum CI está
+configurado nesta fase, ver `docs/HANDOFF.md`).
+
+---
+
 ## 2026-08-05 — Módulos importados por componentes client leem `process.env.NEXT_PUBLIC_*` diretamente
 
 **Decisão:** qualquer módulo importado (direta ou transitivamente) por um componente

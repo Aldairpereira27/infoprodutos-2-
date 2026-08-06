@@ -18,9 +18,10 @@ iniciar.
 
 - [ ] Copywriting final da landing page (hero, benefícios, prova social, FAQ, garantia).
 - [ ] Design final (mobile-first) e assets visuais.
-- [ ] SEO técnico completo (Open Graph, meta tags, sitemap).
-- [ ] Implementação real do disparo de `offer_view` (scroll/viewport tracking).
-- [ ] Revisão de acessibilidade (WCAG AA básico).
+- [x] SEO técnico completo (Open Graph, meta tags, sitemap, robots).
+- [x] Implementação real do disparo de `offer_view` (scroll/viewport tracking).
+- [x] Revisão de acessibilidade (WCAG AA básico) — checagem automatizada via `axe-core` no
+      e2e; sem violações WCAG 2A/2AA detectadas na estrutura atual (placeholder).
 
 ## Fase 2 — Aplicativo (jornada de 21 dias)
 

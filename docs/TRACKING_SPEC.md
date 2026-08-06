@@ -38,8 +38,10 @@ Nomes definidos em `packages/analytics/src/events.ts` (`TRACKING_EVENT_NAMES`).
 ### `offer_view`
 
 - **Descrição:** a seção de oferta (preço + CTA) entrou em viewport ou foi renderizada.
-- **Momento:** a definir na etapa de implementação de scroll-tracking (nesta fundação, o
-  contrato existe mas o disparo automático ainda não está implementado).
+- **Momento:** disparado automaticamente pelo componente `OfferViewTracker`
+  (`apps/landing/src/components/OfferViewTracker.tsx`), que observa a seção de oferta via
+  `IntersectionObserver` (`threshold: 0.5`) e dispara o evento uma única vez quando ao menos
+  50% da seção entra em viewport.
 - **Propriedades:** `offerSlug: string`, `attribution?: AttributionParams`, `occurredAt?: string`.
 - **Origem:** `apps/landing` (client-side).
 - **Destino:** todos os adaptadores registrados.

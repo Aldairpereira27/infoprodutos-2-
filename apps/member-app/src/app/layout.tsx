@@ -6,6 +6,10 @@ import './globals.css';
 export const metadata: Metadata = {
   title: 'El Secreto de la Insulina - Mi plan',
   description: '[PLACEHOLDER] Aplicativo de acompanhamento de 21 dias.',
+  robots: {
+    index: false,
+    follow: false,
+  },
 };
 
 export const viewport: Viewport = {
