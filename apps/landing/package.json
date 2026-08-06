@@ -1,0 +1,44 @@
+{
+  "name": "@el-secreto/landing",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Landing page de Direct Response de El Secreto de la Insulina (placeholder).",
+  "type": "module",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:e2e": "playwright test",
+    "clean": "rm -rf .next dist"
+  },
+  "dependencies": {
+    "@el-secreto/analytics": "workspace:*",
+    "@el-secreto/attribution": "workspace:*",
+    "@el-secreto/config": "workspace:*",
+    "@el-secreto/content": "workspace:*",
+    "@el-secreto/types": "workspace:*",
+    "@el-secreto/ui": "workspace:*",
+    "@el-secreto/validation": "workspace:*",
+    "next": "16.3.0",
+    "react": "^19.2.8",
+    "react-dom": "^19.2.8"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.62.1",
+    "@tailwindcss/postcss": "^4.3.3",
+    "@testing-library/jest-dom": "^7.0.0",
+    "@testing-library/react": "^16.3.2",
+    "@types/node": "^26.1.2",
+    "@types/react": "^19.2.18",
+    "@types/react-dom": "^19.2.4",
+    "@vitejs/plugin-react": "^6.0.5",
+    "eslint-plugin-jsx-a11y": "^6.10.2",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "jsdom": "^30.0.1",
+    "tailwindcss": "^4.3.3",
+    "vitest": "^4.1.10"
+  }
+}
