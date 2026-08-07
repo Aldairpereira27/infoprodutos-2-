@@ -19,21 +19,54 @@ acessar nenhuma conversa anterior. Leia também `AGENTS.md` (fonte canônica de 
   `IntersectionObserver` (`OfferViewTracker`) quando a seção de oferta entra em viewport.
 - Captura e preservação de UTMs (first-touch), com teste automatizado cobrindo o
   comportamento.
-- Camada de conteúdo tipada com placeholders neutros para landing, bônus, jornada de 21 dias,
-  mensagens transacionais e documentos legais.
+- Camada de conteúdo tipada. A **copy final da landing page e dos 6 bônus** já está escrita
+  (`packages/content/src/landing.ts` e `bonuses.ts`, `isPlaceholder: false`). Jornada de 21 dias,
+  mensagens transacionais e documentos legais continuam como placeholders.
+- Tokens de oferta na copy (`packages/content/src/tokens.ts`): a copy cita `{planDurationDays}`,
+  `{bonusCount}` e `{guaranteeDays}` em vez de repetir os números, e `applyOfferTokens` resolve
+  os valores em tempo de render a partir de `@el-secreto/config`. Preço, moeda e URL de checkout
+  nunca aparecem no texto — continuam vindo de `PriceTag`/`CheckoutCta`.
 - Documentação completa em `docs/` (este arquivo, arquitetura, requisitos, tracking, ambiente,
   deployment, segurança, decisões, roadmap).
 - Testes: unitários (Vitest) em todos os pacotes/apps relevantes + testes e2e (Playwright) de
   carregamento da landing page e de acessibilidade (`@axe-core/playwright`, tags `wcag2a` +
   `wcag2aa`, sem violações na estrutura atual).
 - SEO técnico da landing: `metadataBase`, Open Graph, Twitter Card, canonical, `sitemap.xml` e
-  `robots.ts` (indexação liberada apenas quando `NEXT_PUBLIC_APP_ENV=production`, para não
-  indexar copy placeholder). `member-app` bloqueia indexação sempre (app autenticado).
+  `robots.ts` (indexação liberada apenas quando `NEXT_PUBLIC_APP_ENV=production`).
+  `title`/`description`/Open Graph já usam a copy real. `member-app` bloqueia indexação sempre.
+
+## Origem da copy da landing
+
+A copy foi extraída das páginas reais do produto, não redigida do zero:
+
+- Quiz de 7 perguntas: <https://mujervitalhoy.com/> (rota `/quiz-short-q7`).
+- Landing page de venda: <https://quiz-secreto-insulina.aldairpf27.chatgpt.site/> (rota
+  `/lp-direct-v1`).
+
+Elementos extraídos: mecanismo "ciclo de Pico y Rebote"; método (3 rituais caseiros de ~2
+minutos, sequência de alimentos, rotina guiada de 21 dias); fluxo "Empieza · Aplica · Repite";
+4 materiais principais (plano de 21 dias, Guía Empieza Aquí, guia principal, 10 recetas
+secretas); os 6 bônus; garantia; FAQ (9 perguntas); assinatura do produto (**Dra. Sandra**,
+"orientación educativa"); prova social.
+
+Compliance aplicado à copy (`AGENTS.md` §6):
+
+- Nenhuma menção a cura, diagnóstico, tratamento ou resultado garantido; testes automatizados em
+  `packages/content/src/content.test.ts` verificam isso.
+- Disclaimers preservados da página original: não é medicamento, não contém GLP-1, não imita
+  Ozempic, não substitui médico/nutricionista, resultados variam.
+- Prova social usa **apenas** o que existe nas páginas de origem: as evoluções individuais
+  compartilhadas (Maria/40/Medellín, Christine/45/Utah, Rosana/52/Rio, Joana/51/Rosario,
+  Camila/54/Cartagena) e o índice de 87,4% de identificação com as señales, sempre com a
+  ressalva de que é identificação e não taxa de eficácia. **Nenhum depoimento foi inventado** —
+  as páginas de origem não trazem citações textuais, apenas imagens de antes/depois.
+- Garantia e o item de FAQ correspondente seguem marcados `[VALIDAR COM RESPONSAVEL JURIDICO]` e
+  com `isPlaceholder: true` até a revisão jurídica.
 
 ## O que NÃO existe ainda (intencionalmente, fora do escopo desta fundação)
 
-- Copy final da landing page (apenas placeholders `[PLACEHOLDER]`).
-- Design final / assets visuais.
+- Design final / assets visuais (incluindo imagem de Open Graph e as fotos de antes/depois que a
+  seção de prova social descreve em texto).
 - Jornada completa de 21 dias (apenas estrutura com 21 placeholders).
 - Checkout real (apenas URL configurável).
 - Autenticação real no aplicativo (apenas um `MemberProfile` fixo/placeholder).
@@ -73,3 +106,10 @@ pnpm test:e2e   # requer navegadores do Playwright instalados
   explicitamente caso o Tailwind pare de detectar classes usadas apenas em `packages/ui`).
 - Nenhum CI (GitHub Actions etc.) foi configurado nesta fase — apenas execução manual dos
   comandos acima.
+- **Divergência de preço a decidir:** a landing page real do produto anuncia US$ 9,90 e o
+  checkout aponta para a Hotmart, enquanto `.env.example` traz `NEXT_PUBLIC_OFFER_PRICE_AMOUNT=590`
+  (US$ 5,90) e uma URL de checkout de exemplo. A copy **não** repete o preço (vem de
+  `@el-secreto/config`), então basta ajustar as variáveis de ambiente do ambiente real — mas o
+  responsável pelo projeto precisa confirmar qual é o preço vigente.
+- A copy cita "la plataforma de pago" em vez de nomear a Hotmart, para não amarrar o texto a um
+  gateway específico enquanto a Fase 4 (checkout real) não é decidida.
