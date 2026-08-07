@@ -15,15 +15,20 @@ acessar nenhuma conversa anterior. Leia também `AGENTS.md` (fonte canônica de 
   checkout URL, duração do plano, quantidade de bônus e garantia lidos de variáveis de
   ambiente validadas.
 - Contrato canônico de 9 eventos de tracking (`docs/TRACKING_SPEC.md`), implementado com
-  adaptadores simulados (nenhuma integração real).
+  adaptadores simulados (nenhuma integração real). `offer_view` já dispara automaticamente via
+  `IntersectionObserver` (`OfferViewTracker`) quando a seção de oferta entra em viewport.
 - Captura e preservação de UTMs (first-touch), com teste automatizado cobrindo o
   comportamento.
 - Camada de conteúdo tipada com placeholders neutros para landing, bônus, jornada de 21 dias,
   mensagens transacionais e documentos legais.
 - Documentação completa em `docs/` (este arquivo, arquitetura, requisitos, tracking, ambiente,
   deployment, segurança, decisões, roadmap).
-- Testes: unitários (Vitest) em todos os pacotes/apps relevantes + 1 teste e2e (Playwright) de
-  carregamento da landing page.
+- Testes: unitários (Vitest) em todos os pacotes/apps relevantes + testes e2e (Playwright) de
+  carregamento da landing page e de acessibilidade (`@axe-core/playwright`, tags `wcag2a` +
+  `wcag2aa`, sem violações na estrutura atual).
+- SEO técnico da landing: `metadataBase`, Open Graph, Twitter Card, canonical, `sitemap.xml` e
+  `robots.ts` (indexação liberada apenas quando `NEXT_PUBLIC_APP_ENV=production`, para não
+  indexar copy placeholder). `member-app` bloqueia indexação sempre (app autenticado).
 
 ## O que NÃO existe ainda (intencionalmente, fora do escopo desta fundação)
 
