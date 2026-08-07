@@ -106,10 +106,11 @@ pnpm test:e2e   # requer navegadores do Playwright instalados
   explicitamente caso o Tailwind pare de detectar classes usadas apenas em `packages/ui`).
 - Nenhum CI (GitHub Actions etc.) foi configurado nesta fase — apenas execução manual dos
   comandos acima.
-- **Divergência de preço a decidir:** a landing page real do produto anuncia US$ 9,90 e o
-  checkout aponta para a Hotmart, enquanto `.env.example` traz `NEXT_PUBLIC_OFFER_PRICE_AMOUNT=590`
-  (US$ 5,90) e uma URL de checkout de exemplo. A copy **não** repete o preço (vem de
-  `@el-secreto/config`), então basta ajustar as variáveis de ambiente do ambiente real — mas o
-  responsável pelo projeto precisa confirmar qual é o preço vigente.
+- **Preço vigente: US$ 5,90**, confirmado pelo responsável pelo projeto em 2026-08-07. É o valor
+  que `.env.example` já traz (`NEXT_PUBLIC_OFFER_PRICE_AMOUNT=590`), então nenhum ambiente
+  precisa de ajuste. A landing page externa do produto
+  (`quiz-secreto-insulina.aldairpf27.chatgpt.site`) ainda anuncia US$ 9,90 — divergência a
+  corrigir naquela página, não aqui. A copy deste repositório **não** repete o preço: ele vem
+  sempre de `@el-secreto/config` via `PriceTag`/`CheckoutCta`.
 - A copy cita "la plataforma de pago" em vez de nomear a Hotmart, para não amarrar o texto a um
   gateway específico enquanto a Fase 4 (checkout real) não é decidida.
