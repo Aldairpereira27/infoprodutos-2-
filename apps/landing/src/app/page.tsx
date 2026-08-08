@@ -1,4 +1,5 @@
-import { applyOfferTokens, bonuses, landingPageContent } from '@el-secreto/content';
+import Image from 'next/image';
+import { applyOfferTokens, bonuses, brandAssets, landingPageContent } from '@el-secreto/content';
 import { Container, PriceTag } from '@el-secreto/ui';
 import { CheckoutCta } from '../components/CheckoutCta';
 import { OfferViewTracker } from '../components/OfferViewTracker';
@@ -26,11 +27,15 @@ const copy = (text: string) => applyOfferTokens(text, offerTokens);
 export default function LandingPage() {
   const {
     hero,
+    heroImage,
+    heroImageCaption,
     systemOverview,
     benefits,
     bonusesSection,
     proof,
+    proofStories,
     offer: offerSection,
+    offerImage,
     guarantee,
     faqSection,
     faq,
@@ -43,11 +48,34 @@ export default function LandingPage() {
       <OfferViewTracker offerSlug={offer.productSlug} targetId={OFFER_SECTION_ID} />
 
       <Container>
-        <section className="pt-12 text-center sm:pt-20" aria-labelledby="hero-heading">
+        <header className="pt-8">
+          <Image
+            src={brandAssets.logo.src}
+            alt={brandAssets.logo.alt}
+            width={brandAssets.logo.width}
+            height={brandAssets.logo.height}
+            priority
+            className="h-10 w-auto"
+          />
+        </header>
+
+        <section className="pt-10 text-center sm:pt-14" aria-labelledby="hero-heading">
           <h1 id="hero-heading" className="text-3xl font-bold sm:text-5xl">
             {copy(hero.heading)}
           </h1>
           <p className="mt-4 text-lg text-neutral-600">{copy(hero.body)}</p>
+          <figure className="mt-8">
+            <Image
+              src={heroImage.src}
+              alt={heroImage.alt}
+              width={heroImage.width}
+              height={heroImage.height}
+              priority
+              sizes="(max-width: 640px) 100vw, 480px"
+              className="mx-auto h-auto w-full max-w-[480px] rounded-xl"
+            />
+            <figcaption className="mt-2 text-sm text-neutral-500">{heroImageCaption}</figcaption>
+          </figure>
         </section>
 
         <section className="mt-12" aria-labelledby="system-overview-heading">
@@ -84,6 +112,26 @@ export default function LandingPage() {
             {copy(proof.heading)}
           </h2>
           <p className="mt-3 text-neutral-600">{copy(proof.body)}</p>
+          <ul className="mt-6 grid gap-6 sm:grid-cols-2">
+            {proofStories.map((story) => (
+              <li key={story.id} className="rounded-lg border border-neutral-200 p-4">
+                <Image
+                  src={story.image.src}
+                  alt={story.image.alt}
+                  width={story.image.width}
+                  height={story.image.height}
+                  loading="lazy"
+                  sizes="(max-width: 640px) 100vw, 320px"
+                  className="h-auto w-full rounded-md"
+                />
+                <p className="mt-3 font-semibold">
+                  {story.name}, {story.age} años
+                </p>
+                <p className="text-sm text-neutral-600">{story.location}</p>
+                <p className="mt-1 text-xs text-neutral-500">{story.caption}</p>
+              </li>
+            ))}
+          </ul>
         </section>
 
         <section
@@ -95,6 +143,15 @@ export default function LandingPage() {
             {copy(offerSection.heading)}
           </h2>
           <p className="mt-2 text-neutral-600">{copy(offerSection.body)}</p>
+          <Image
+            src={offerImage.src}
+            alt={offerImage.alt}
+            width={offerImage.width}
+            height={offerImage.height}
+            loading="lazy"
+            sizes="(max-width: 640px) 100vw, 360px"
+            className="mx-auto mt-6 h-auto w-full max-w-[360px] rounded-lg"
+          />
           <div className="mt-4">
             <PriceTag formattedPrice={formattedOfferPrice} />
           </div>

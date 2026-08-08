@@ -21,7 +21,7 @@ para desenvolvimento local.
 
 | Variável                         | Obrigatória         | Descrição                                                               |
 | -------------------------------- | ------------------- | ----------------------------------------------------------------------- |
-| `NEXT_PUBLIC_CHECKOUT_URL`       | Sim                 | URL do checkout (placeholder nesta fase)                                |
+| `NEXT_PUBLIC_CHECKOUT_URL`       | Sim                 | URL do checkout real na Hotmart                                         |
 | `NEXT_PUBLIC_OFFER_PRICE_AMOUNT` | Sim                 | Preço em unidades inteiras da menor fração da moeda (ex.: `590` = 5,90) |
 | `NEXT_PUBLIC_OFFER_CURRENCY`     | Não (default `USD`) | Código ISO da moeda (3 letras)                                          |
 
