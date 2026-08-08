@@ -5,6 +5,28 @@ topo. Nunca apague entradas existentes — apenas adicione.
 
 ---
 
+## 2026-08-08 — Requisito mínimo elevado para Node.js ≥ 22
+
+**Decisão:** `package.json#engines.node`, `.nvmrc`, `AGENTS.md` e `docs/DEPLOYMENT.md` passam a
+exigir Node.js ≥ 22 (antes ≥ 20). O workflow de CI (`.github/workflows/ci.yml`) usa
+`node-version: 22` no `actions/setup-node` de ambos os jobs.
+
+**Motivo:** o job `quality` do CI falhava em `pnpm test` (workspace `apps/landing`) rodando em
+Node 20, com `TypeError: webidl.util.markAsUncloneable is not a function` ao carregar `jsdom`
+(dependência transitiva `undici@8.10.0`, usada pelo ambiente `jsdom` do Vitest). O erro foi
+reproduzido localmente comparando Node 20.20.2 (falha) com Node 22.22.2 (passa) — a API interna
+que `undici@8.10.0` espera não existe em Node 20. `package.json` já declarava `>=20.0.0`, mas
+isso nunca havia sido validado em Node 20 real antes do CI existir; o ambiente de
+desenvolvimento de referência sempre foi Node 22.
+
+**Alternativas consideradas:** fixar `jsdom`/`undici` em versões mais antigas compatíveis com
+Node 20 (rejeitado — reintroduziria a mesma dívida de "nunca testado na versão mínima
+declarada", só que mascarada; subir o mínimo é mais honesto com o que já é validado); manter CI
+em Node 20 e marcar o teste como `skip` nessa versão (rejeitado — esconderia uma falha real em
+vez de corrigir a causa).
+
+---
+
 ## 2026-08-08 — CI no GitHub Actions com dois jobs (`quality` e `e2e`), sem secrets nesta fase
 
 **Decisão:** `.github/workflows/ci.yml` roda em todo push/PR contra `main`, com dois jobs

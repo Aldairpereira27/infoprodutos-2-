@@ -95,7 +95,7 @@ monorepo; os demais pacotes dependem de `types` e, quando necessário, de `valid
 
 ## 5. Comandos disponíveis
 
-Execute a partir da raiz do repositório (requer Node ≥ 20 e pnpm ≥ 9):
+Execute a partir da raiz do repositório (requer Node ≥ 22 e pnpm ≥ 9):
 
 ```bash
 pnpm install          # instala todas as dependências do monorepo

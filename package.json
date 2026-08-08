@@ -5,7 +5,7 @@
   "description": "Fundacao tecnica do projeto El Secreto de la Insulina (landing page + app de acompanhamento de 21 dias).",
   "license": "UNLICENSED",
   "engines": {
-    "node": ">=20.0.0",
+    "node": ">=22.0.0",
     "pnpm": ">=9.0.0"
   },
   "packageManager": "pnpm@10.33.0",

@@ -14,7 +14,7 @@ exclusivamente dela**. Regras seguidas nesta fundação:
   específica (ex.: `VERCEL_ENV`) fora de uma camada de abstração — atualmente nenhum código
   lê `VERCEL_ENV`; se isso mudar, documente aqui a abstração usada.
 - Os dois apps (`apps/landing`, `apps/member-app`) são aplicações Next.js padrão, executáveis
-  com `next build && next start` em qualquer ambiente Node.js ≥ 20 compatível (containers,
+  com `next build && next start` em qualquer ambiente Node.js ≥ 22 compatível (containers,
   VPS, outras plataformas de hospedagem de Node/Next).
 - Nenhuma dependência de runtime exclusiva de edge functions proprietárias foi introduzida.
 
