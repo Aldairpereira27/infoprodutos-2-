@@ -41,7 +41,7 @@ Arquitetura completa em [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md).
 
 ## Requisitos
 
-- Node.js ≥ 20 (ver `.nvmrc`)
+- Node.js ≥ 22 (ver `.nvmrc`)
 - pnpm ≥ 9 (`corepack enable` habilita a versão travada em `package.json#packageManager`)
 
 ## Instalação
