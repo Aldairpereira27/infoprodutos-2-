@@ -1,4 +1,5 @@
 export * from './types';
+export * from './tokens';
 export * from './landing';
 export * from './bonuses';
 export * from './journey';

@@ -217,3 +217,38 @@ marcado com `[VALIDAR COM RESPONSAVEL JURIDICO]`, nunca copy final.
 
 **Motivo:** requisito explícito de compliance — produto relacionado a emagrecimento e insulina
 não pode conter afirmações médicas não validadas juridicamente.
+
+---
+
+## 2026-08-07 — Copy final da landing autorizada; textos legais continuam sob revisão jurídica
+
+**Decisão:** a copy da landing page e dos 6 bônus deixa de ser placeholder
+(`isPlaceholder: false`) e passa a ser a copy real, extraída das páginas de venda do próprio
+produto. A seção de garantia e o item de FAQ sobre garantia **continuam** com
+`isPlaceholder: true` e com a marca `[VALIDAR COM RESPONSAVEL JURIDICO]`.
+
+**Motivo:** autorização explícita do responsável pelo projeto para escrever a copy final
+(Fase 1), mantida a regra de compliance de `AGENTS.md` §6 para textos legais e de garantia,
+que ainda não passaram por revisão jurídica.
+
+**Consequência:** `PlaceholderMeta.isPlaceholder` mudou de `true` (literal) para `boolean`,
+para permitir distinguir copy final de placeholder no mesmo tipo.
+
+---
+
+## 2026-08-07 — Números da configuração comercial na copy via tokens
+
+**Decisão:** a copy da landing não repete duração do plano, quantidade de bônus nem prazo de
+garantia. Ela usa os tokens `{planDurationDays}`, `{bonusCount}` e `{guaranteeDays}`, resolvidos
+em tempo de render por `applyOfferTokens` (`packages/content/src/tokens.ts`) a partir de
+`@el-secreto/config`.
+
+**Motivo:** `AGENTS.md` §4 proíbe duplicar valores comerciais. Sem os tokens, mudar
+`guaranteeDays` na configuração deixaria a copy desatualizada silenciosamente — um erro que
+nenhum teste pegaria.
+
+**Alternativa descartada:** transformar o conteúdo em funções que recebem a oferta. Mudaria a
+API de todo o pacote `content` para resolver um problema restrito a três números.
+
+**Escopo:** preço, moeda e URL de checkout **não** são tokens — continuam renderizados por
+`PriceTag` e `CheckoutCta`, que já leem a configuração diretamente.

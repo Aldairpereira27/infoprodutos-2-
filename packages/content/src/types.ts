@@ -1,8 +1,11 @@
 import type { BonusId, JourneyDayNumber } from '@el-secreto/types';
 
-/** Marca conteudo que ainda nao foi validado como copy final. */
+/**
+ * Marca conteudo que ainda nao foi validado como copy final.
+ * `false` indica copy real, aprovada pelo responsavel pelo projeto.
+ */
 export interface PlaceholderMeta {
-  isPlaceholder: true;
+  isPlaceholder: boolean;
 }
 
 export interface FaqItem extends PlaceholderMeta {
@@ -26,16 +29,24 @@ export interface JourneyDayContent extends PlaceholderMeta {
 export interface LandingSectionContent extends PlaceholderMeta {
   id: string;
   heading: string;
+  /**
+   * Corpo da secao. Pode conter tokens de oferta (ex.: `{guaranteeDays}`)
+   * resolvidos em tempo de render por `applyOfferTokens` - ver `tokens.ts`.
+   */
   body: string;
+  /** Rotulo do botao de checkout, quando a secao possui CTA. */
+  ctaLabel?: string;
 }
 
 export interface LandingPageContent {
   hero: LandingSectionContent;
   systemOverview: LandingSectionContent;
   benefits: LandingSectionContent;
+  bonusesSection: LandingSectionContent;
   proof: LandingSectionContent;
   offer: LandingSectionContent;
   guarantee: LandingSectionContent;
+  faqSection: LandingSectionContent;
   faq: FaqItem[];
   bonuses: BonusContent[];
   finalCta: LandingSectionContent;

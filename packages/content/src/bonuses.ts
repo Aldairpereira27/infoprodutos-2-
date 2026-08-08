@@ -1,44 +1,45 @@
 import type { BonusContent } from './types';
 
 /**
- * Placeholders neutros para os 6 bonus da oferta. Titulos e descricoes
- * finais serao definidos na etapa de copywriting - nao usar em producao.
+ * Os 6 bonus da oferta. Copy real extraida da pagina de vendas do produto
+ * (secao "6 bonos para facilitar tus 21 dias"). Todos estao incluidos no
+ * Programa Completo, sem pagamento adicional.
  */
 export const bonuses: BonusContent[] = [
   {
     id: 'bonus-1',
-    title: '[PLACEHOLDER] Bono 1',
-    description: '[PLACEHOLDER] Descripcion breve del bono 1.',
-    isPlaceholder: true,
+    title: '20 desayunos y batidos saciantes',
+    description: 'Ideas rápidas para comenzar el día sin improvisar.',
+    isPlaceholder: false,
   },
   {
     id: 'bonus-2',
-    title: '[PLACEHOLDER] Bono 2',
-    description: '[PLACEHOLDER] Descripcion breve del bono 2.',
-    isPlaceholder: true,
+    title: '40 postres sencillos',
+    description: 'Opciones dulces y prácticas para variar tu rutina.',
+    isPlaceholder: false,
   },
   {
     id: 'bonus-3',
-    title: '[PLACEHOLDER] Bono 3',
-    description: '[PLACEHOLDER] Descripcion breve del bono 3.',
-    isPlaceholder: true,
+    title: 'Protocolo SOS para antojos',
+    description: 'Una guía rápida para saber qué hacer cuando aparece el antojo.',
+    isPlaceholder: false,
   },
   {
     id: 'bonus-4',
-    title: '[PLACEHOLDER] Bono 4',
-    description: '[PLACEHOLDER] Descripcion breve del bono 4.',
-    isPlaceholder: true,
+    title: 'Lista de compras inteligente',
+    description: 'Todo organizado para comprar con más claridad y menos olvidos.',
+    isPlaceholder: false,
   },
   {
     id: 'bonus-5',
-    title: '[PLACEHOLDER] Bono 5',
-    description: '[PLACEHOLDER] Descripcion breve del bono 5.',
-    isPlaceholder: true,
+    title: 'Guía de sustituciones',
+    description: 'Alternativas simples para adaptar ingredientes y recetas.',
+    isPlaceholder: false,
   },
   {
     id: 'bonus-6',
-    title: '[PLACEHOLDER] Bono 6',
-    description: '[PLACEHOLDER] Descripcion breve del bono 6.',
-    isPlaceholder: true,
+    title: 'Tracker de progreso',
+    description: 'Acompaña visualmente tu secuencia durante los {planDurationDays} días.',
+    isPlaceholder: false,
   },
 ];

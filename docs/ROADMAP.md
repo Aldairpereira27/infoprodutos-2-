@@ -16,8 +16,13 @@ iniciar.
 
 ## Fase 1 — Landing page (copy e design)
 
-- [ ] Copywriting final da landing page (hero, benefícios, prova social, FAQ, garantia).
-- [ ] Design final (mobile-first) e assets visuais.
+- [x] Copywriting final da landing page (hero, método, benefícios, bônus, prova social, oferta,
+      FAQ, CTA final) — extraído das páginas reais do produto (quiz + LP). Ver
+      `packages/content/src/landing.ts` e `docs/HANDOFF.md`.
+- [ ] Texto de garantia e legal validado pelo responsável jurídico (segue marcado
+      `[VALIDAR COM RESPONSAVEL JURIDICO]`).
+- [ ] Design final (mobile-first) e assets visuais (imagens de antes/depois, foto da Dra. Sandra,
+      capa do Programa Completo, imagem de Open Graph).
 - [x] SEO técnico completo (Open Graph, meta tags, sitemap, robots).
 - [x] Implementação real do disparo de `offer_view` (scroll/viewport tracking).
 - [x] Revisão de acessibilidade (WCAG AA básico) — checagem automatizada via `axe-core` no

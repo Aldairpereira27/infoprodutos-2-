@@ -4,16 +4,22 @@ import { env } from '../lib/env';
 import './globals.css';
 
 const SITE_NAME = 'El Secreto de la Insulina';
-const PLACEHOLDER_DESCRIPTION =
-  '[PLACEHOLDER] Sistema guiado de 21 dias. Copy final pendiente de la etapa de copywriting.';
+const PAGE_TITLE = `${SITE_NAME} — El ciclo de Pico y Rebote`;
+/**
+ * Copy real da Fase 1. Mantida curta o suficiente para nao ser truncada em
+ * resultados de busca e sem qualquer promessa de resultado.
+ */
+const SITE_DESCRIPTION =
+  'Una secuencia práctica de 21 días para organizar mejor tus comidas cuando aparecen el ' +
+  'hambre o los antojos. Contenido educativo: no sustituye atención médica ni nutricional.';
 
 export const metadata: Metadata = {
   metadataBase: new URL(env.NEXT_PUBLIC_SITE_URL),
   title: {
-    default: SITE_NAME,
+    default: PAGE_TITLE,
     template: `%s | ${SITE_NAME}`,
   },
-  description: PLACEHOLDER_DESCRIPTION,
+  description: SITE_DESCRIPTION,
   alternates: {
     canonical: '/',
   },
@@ -26,13 +32,13 @@ export const metadata: Metadata = {
     locale: 'es_419',
     url: '/',
     siteName: SITE_NAME,
-    title: SITE_NAME,
-    description: PLACEHOLDER_DESCRIPTION,
+    title: PAGE_TITLE,
+    description: SITE_DESCRIPTION,
   },
   twitter: {
     card: 'summary',
-    title: SITE_NAME,
-    description: PLACEHOLDER_DESCRIPTION,
+    title: PAGE_TITLE,
+    description: SITE_DESCRIPTION,
   },
 };
 

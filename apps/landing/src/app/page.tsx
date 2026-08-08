@@ -1,4 +1,4 @@
-import { bonuses, landingPageContent } from '@el-secreto/content';
+import { applyOfferTokens, bonuses, landingPageContent } from '@el-secreto/content';
 import { Container, PriceTag } from '@el-secreto/ui';
 import { CheckoutCta } from '../components/CheckoutCta';
 import { OfferViewTracker } from '../components/OfferViewTracker';
@@ -8,17 +8,31 @@ import { formattedOfferPrice, offer } from '../lib/offer';
 const OFFER_SECTION_ID = 'offer-section';
 
 /**
- * Landing page placeholder. Copy, design e secoes finais serao definidos
- * na etapa de copywriting (ver docs/ROADMAP.md) - nao usar em producao.
+ * Valores comerciais citados pela copy. Vem sempre de @el-secreto/config -
+ * a copy usa tokens para nao duplicar esses numeros.
+ */
+const offerTokens = {
+  planDurationDays: offer.planDurationDays,
+  bonusCount: offer.bonusCount,
+  guaranteeDays: offer.guaranteeDays,
+};
+
+const copy = (text: string) => applyOfferTokens(text, offerTokens);
+
+/**
+ * Landing page com a copy final da Fase 1. O design e os assets visuais
+ * ainda serao definidos - ver docs/ROADMAP.md.
  */
 export default function LandingPage() {
   const {
     hero,
     systemOverview,
     benefits,
+    bonusesSection,
     proof,
     offer: offerSection,
     guarantee,
+    faqSection,
     faq,
     finalCta,
   } = landingPageContent;
@@ -31,34 +45,35 @@ export default function LandingPage() {
       <Container>
         <section className="pt-12 text-center sm:pt-20" aria-labelledby="hero-heading">
           <h1 id="hero-heading" className="text-3xl font-bold sm:text-5xl">
-            {hero.heading}
+            {copy(hero.heading)}
           </h1>
-          <p className="mt-4 text-lg text-neutral-600">{hero.body}</p>
+          <p className="mt-4 text-lg text-neutral-600">{copy(hero.body)}</p>
         </section>
 
         <section className="mt-12" aria-labelledby="system-overview-heading">
           <h2 id="system-overview-heading" className="text-2xl font-bold sm:text-3xl">
-            {systemOverview.heading}
+            {copy(systemOverview.heading)}
           </h2>
-          <p className="mt-3 text-neutral-600">{systemOverview.body}</p>
+          <p className="mt-3 text-neutral-600">{copy(systemOverview.body)}</p>
         </section>
 
         <section className="mt-12" aria-labelledby="benefits-heading">
           <h2 id="benefits-heading" className="text-2xl font-bold sm:text-3xl">
-            {benefits.heading}
+            {copy(benefits.heading)}
           </h2>
-          <p className="mt-3 text-neutral-600">{benefits.body}</p>
+          <p className="mt-3 text-neutral-600">{copy(benefits.body)}</p>
         </section>
 
         <section className="mt-12" aria-labelledby="bonuses-heading">
           <h2 id="bonuses-heading" className="text-2xl font-bold sm:text-3xl">
-            [PLACEHOLDER] Bonos incluidos
+            {copy(bonusesSection.heading)}
           </h2>
+          <p className="mt-3 text-neutral-600">{copy(bonusesSection.body)}</p>
           <ul className="mt-4 grid gap-4 sm:grid-cols-2">
             {bonuses.map((bonus) => (
               <li key={bonus.id} className="rounded-lg border border-neutral-200 p-4">
-                <p className="font-semibold">{bonus.title}</p>
-                <p className="mt-1 text-sm text-neutral-600">{bonus.description}</p>
+                <p className="font-semibold">{copy(bonus.title)}</p>
+                <p className="mt-1 text-sm text-neutral-600">{copy(bonus.description)}</p>
               </li>
             ))}
           </ul>
@@ -66,9 +81,9 @@ export default function LandingPage() {
 
         <section className="mt-12" aria-labelledby="proof-heading">
           <h2 id="proof-heading" className="text-2xl font-bold sm:text-3xl">
-            {proof.heading}
+            {copy(proof.heading)}
           </h2>
-          <p className="mt-3 text-neutral-600">{proof.body}</p>
+          <p className="mt-3 text-neutral-600">{copy(proof.body)}</p>
         </section>
 
         <section
@@ -77,9 +92,9 @@ export default function LandingPage() {
           aria-labelledby="offer-heading"
         >
           <h2 id="offer-heading" className="text-2xl font-bold sm:text-3xl">
-            {offerSection.heading}
+            {copy(offerSection.heading)}
           </h2>
-          <p className="mt-2 text-neutral-600">{offerSection.body}</p>
+          <p className="mt-2 text-neutral-600">{copy(offerSection.body)}</p>
           <div className="mt-4">
             <PriceTag formattedPrice={formattedOfferPrice} />
           </div>
@@ -90,27 +105,28 @@ export default function LandingPage() {
               priceAmountInMinorUnits={offer.price.amountInMinorUnits}
               currency={offer.price.currency}
               ctaLocation="offer_section"
-              label="[PLACEHOLDER] Quiero acceder ahora"
+              label={copy(offerSection.ctaLabel ?? '')}
             />
           </div>
         </section>
 
         <section className="mt-12" aria-labelledby="guarantee-heading">
           <h2 id="guarantee-heading" className="text-2xl font-bold sm:text-3xl">
-            {guarantee.heading}
+            {copy(guarantee.heading)}
           </h2>
-          <p className="mt-3 text-neutral-600">{guarantee.body}</p>
+          <p className="mt-3 text-neutral-600">{copy(guarantee.body)}</p>
         </section>
 
         <section className="mt-12" aria-labelledby="faq-heading">
           <h2 id="faq-heading" className="text-2xl font-bold sm:text-3xl">
-            [PLACEHOLDER] Preguntas frecuentes
+            {copy(faqSection.heading)}
           </h2>
+          <p className="mt-3 text-neutral-600">{copy(faqSection.body)}</p>
           <dl className="mt-4 space-y-4">
             {faq.map((item) => (
               <div key={item.id}>
-                <dt className="font-semibold">{item.question}</dt>
-                <dd className="mt-1 text-neutral-600">{item.answer}</dd>
+                <dt className="font-semibold">{copy(item.question)}</dt>
+                <dd className="mt-1 text-neutral-600">{copy(item.answer)}</dd>
               </div>
             ))}
           </dl>
@@ -118,9 +134,9 @@ export default function LandingPage() {
 
         <section className="mt-12 text-center" aria-labelledby="final-cta-heading">
           <h2 id="final-cta-heading" className="text-2xl font-bold sm:text-3xl">
-            {finalCta.heading}
+            {copy(finalCta.heading)}
           </h2>
-          <p className="mt-2 text-neutral-600">{finalCta.body}</p>
+          <p className="mt-2 text-neutral-600">{copy(finalCta.body)}</p>
           <div className="mt-6">
             <CheckoutCta
               offerSlug={offer.productSlug}
@@ -128,7 +144,7 @@ export default function LandingPage() {
               priceAmountInMinorUnits={offer.price.amountInMinorUnits}
               currency={offer.price.currency}
               ctaLocation="final_cta"
-              label="[PLACEHOLDER] Quiero acceder ahora"
+              label={copy(finalCta.ctaLabel ?? '')}
             />
           </div>
         </section>
