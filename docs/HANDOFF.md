@@ -63,12 +63,32 @@ Compliance aplicado à copy (`AGENTS.md` §6):
 - Garantia e o item de FAQ correspondente seguem marcados `[VALIDAR COM RESPONSAVEL JURIDICO]` e
   com `isPlaceholder: true` até a revisão jurídica.
 
+## Assets visuais
+
+Os assets reais do produto estão em `apps/landing/public/` — origem, dimensões e paleta da marca
+documentadas em `apps/landing/public/README.md`. Foram baixados das páginas de venda do próprio
+produto com autorização do responsável; nenhum é gerado por IA ou de banco de imagens.
+
+- `brand/` — logo, símbolo, imagem da Dra. Sandra (hero) e mockup do Programa Completo (oferta).
+- `cases/` — as 5 evoluções individuais, sempre renderizadas junto da legenda de resultado
+  individual definida em `proofStories` (`packages/content/src/landing.ts`).
+- `apps/landing/src/app/opengraph-image.jpg` (1200×630), `icon.png` e `apple-icon.png` — arquivos
+  gerados, servidos pela convenção de metadata do Next.js.
+
+As imagens são referenciadas por `ContentImage` tipado (com `width`/`height` reais, para evitar
+layout shift) e renderizadas com `next/image`. `apps/landing/src/lib/assets.test.ts` falha se um
+arquivo referenciado sumir do disco, se faltar dimensão ou se uma imagem informativa ficar sem
+`alt`.
+
 ## O que NÃO existe ainda (intencionalmente, fora do escopo desta fundação)
 
-- Design final / assets visuais (incluindo imagem de Open Graph e as fotos de antes/depois que a
-  seção de prova social descreve em texto).
+- **Design final** — a landing usa os assets reais, mas o layout ainda é o estrutural da
+  fundação (tipografia, paleta e composição da Fase 1 de design continuam pendentes; a paleta da
+  marca já está documentada em `apps/landing/public/README.md`).
 - Jornada completa de 21 dias (apenas estrutura com 21 placeholders).
-- Checkout real (apenas URL configurável).
+- Integração real de checkout — a URL da Hotmart já está configurada
+  (`NEXT_PUBLIC_CHECKOUT_URL`), mas não há webhook de confirmação de compra nem liberação
+  automática de acesso (Fase 4).
 - Autenticação real no aplicativo (apenas um `MemberProfile` fixo/placeholder).
 - Banco de dados / persistência real.
 - Pixels e integrações reais de analytics (Meta Pixel, GA, UTMify).
@@ -114,5 +134,6 @@ pnpm test:e2e   # requer navegadores do Playwright instalados
   (`quiz-secreto-insulina.aldairpf27.chatgpt.site`) ainda anuncia US$ 9,90 — divergência a
   corrigir naquela página, não aqui. A copy deste repositório **não** repete o preço: ele vem
   sempre de `@el-secreto/config` via `PriceTag`/`CheckoutCta`.
-- A copy cita "la plataforma de pago" em vez de nomear a Hotmart, para não amarrar o texto a um
-  gateway específico enquanto a Fase 4 (checkout real) não é decidida.
+- **Plataforma de checkout: Hotmart**, confirmada pelo responsável pelo projeto em 2026-08-08.
+  `NEXT_PUBLIC_CHECKOUT_URL` aponta para `https://pay.hotmart.com/U106895995C` e a copy do FAQ e
+  da garantia nomeia a Hotmart, como nas páginas de origem.

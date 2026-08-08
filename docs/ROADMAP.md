@@ -21,8 +21,11 @@ iniciar.
       `packages/content/src/landing.ts` e `docs/HANDOFF.md`.
 - [ ] Texto de garantia e legal validado pelo responsável jurídico (segue marcado
       `[VALIDAR COM RESPONSAVEL JURIDICO]`).
-- [ ] Design final (mobile-first) e assets visuais (imagens de antes/depois, foto da Dra. Sandra,
-      capa do Programa Completo, imagem de Open Graph).
+- [x] Assets visuais reais no repositório (logo, símbolo, Dra. Sandra, capa do Programa Completo,
+      5 evoluções individuais, imagem de Open Graph e ícones) — ver
+      `apps/landing/public/README.md`.
+- [ ] Design final (mobile-first): tipografia, paleta e composição das seções. Os assets e a
+      paleta da marca já estão disponíveis; falta o trabalho visual.
 - [x] SEO técnico completo (Open Graph, meta tags, sitemap, robots).
 - [x] Implementação real do disparo de `offer_view` (scroll/viewport tracking).
 - [x] Revisão de acessibilidade (WCAG AA básico) — checagem automatizada via `axe-core` no

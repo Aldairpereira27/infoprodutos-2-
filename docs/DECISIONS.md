@@ -274,3 +274,35 @@ API de todo o pacote `content` para resolver um problema restrito a três númer
 
 **Escopo:** preço, moeda e URL de checkout **não** são tokens — continuam renderizados por
 `PriceTag` e `CheckoutCta`, que já leem a configuração diretamente.
+
+---
+
+## 2026-08-08 — Hotmart como plataforma de checkout
+
+**Decisão:** `NEXT_PUBLIC_CHECKOUT_URL` passa a apontar para o checkout real
+(`https://pay.hotmart.com/U106895995C`) e a copy do FAQ e da garantia nomeia a Hotmart, em vez
+do genérico "la plataforma de pago".
+
+**Motivo:** confirmação explícita do responsável pelo projeto. A URL de checkout é pública (não
+é segredo) e continua vindo apenas de variável de ambiente — nenhum componente a repete.
+
+**Consequência:** a Fase 4 deixa de ser "escolher plataforma" e passa a ser apenas a integração
+(webhook de confirmação de compra → evento `purchase` → liberação de acesso).
+
+---
+
+## 2026-08-08 — Assets do produto versionados no repositório, com teste de integridade
+
+**Decisão:** os assets reais (logo, símbolo, Dra. Sandra, mockup da oferta e as 5 evoluções
+individuais) ficam versionados em `apps/landing/public/`, referenciados por um tipo
+`ContentImage` com `width`/`height` reais e renderizados por `next/image`.
+`apps/landing/src/lib/assets.test.ts` falha se um arquivo referenciado sumir, se faltar dimensão
+ou se uma imagem informativa ficar sem `alt`.
+
+**Motivo:** um caminho de imagem errado não quebra build nem typecheck — vira um 404 silencioso
+em produção. O teste transforma isso em erro de CI. As dimensões declaradas evitam layout shift,
+que pesa em Core Web Vitals numa landing majoritariamente mobile.
+
+**Compliance:** as imagens de antes/depois nunca são renderizadas sem a legenda de resultado
+individual — o par imagem+legenda vive junto em `proofStories`, e um teste verifica que toda
+legenda carrega a ressalva.

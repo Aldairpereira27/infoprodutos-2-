@@ -1,5 +1,84 @@
-import type { FaqItem, LandingPageContent } from './types';
+import type { FaqItem, LandingPageContent, ProofStory } from './types';
 import { bonuses } from './bonuses';
+
+/**
+ * Evolucoes individuais compartilhadas com o projeto, exatamente como
+ * aparecem nas paginas de origem: imagem de antes/depois, nome, idade e
+ * cidade. Nenhuma frase foi atribuida a nenhuma delas.
+ */
+const proofStories: ProofStory[] = [
+  {
+    id: 'story-maria',
+    name: 'Maria',
+    age: 40,
+    location: 'Medellín, Colombia',
+    image: {
+      src: '/cases/maria-medellin.webp',
+      alt: 'Evolución compartida por Maria',
+      width: 900,
+      height: 900,
+    },
+    caption: 'Experiencia individual. Los resultados pueden variar.',
+    isPlaceholder: false,
+  },
+  {
+    id: 'story-christine',
+    name: 'Christine',
+    age: 45,
+    location: 'Utah, Estados Unidos',
+    image: {
+      src: '/cases/christine-utah.webp',
+      alt: 'Evolución compartida por Christine',
+      width: 900,
+      height: 872,
+    },
+    caption: 'Experiencia individual. Los resultados pueden variar.',
+    isPlaceholder: false,
+  },
+  {
+    id: 'story-rosana',
+    name: 'Rosana',
+    age: 52,
+    location: 'Río de Janeiro, Brasil',
+    image: {
+      src: '/cases/rosana-rio.webp',
+      alt: 'Evolución compartida por Rosana',
+      width: 900,
+      height: 900,
+    },
+    caption: 'Experiencia individual. Los resultados pueden variar.',
+    isPlaceholder: false,
+  },
+  {
+    id: 'story-joana',
+    name: 'Joana',
+    age: 51,
+    location: 'Rosario, Argentina',
+    image: {
+      src: '/cases/joana-rosario.webp',
+      alt: 'Evolución compartida por Joana',
+      width: 960,
+      height: 1200,
+    },
+    caption:
+      'Experiencia individual compartida. Los resultados pueden variar de una persona a otra.',
+    isPlaceholder: false,
+  },
+  {
+    id: 'story-camila',
+    name: 'Camila',
+    age: 54,
+    location: 'Cartagena, Colombia',
+    image: {
+      src: '/cases/camila-cartagena.webp',
+      alt: 'Evolución compartida por Camila',
+      width: 900,
+      height: 900,
+    },
+    caption: 'Este es un resultado individual, no representa un resultado típico o garantizado.',
+    isPlaceholder: false,
+  },
+];
 
 /**
  * Copy real da landing page, extraida das paginas de venda e do quiz do
@@ -17,8 +96,8 @@ const faq: FaqItem[] = [
     id: 'faq-como-recibo',
     question: '¿Cómo recibiré el programa?',
     answer:
-      'Después de la confirmación del pago, la plataforma de pago enviará por correo ' +
-      'electrónico las instrucciones de acceso a todos los materiales.',
+      'Después de la confirmación del pago, Hotmart enviará por correo electrónico las ' +
+      'instrucciones de acceso a todos los materiales.',
     isPlaceholder: false,
   },
   {
@@ -83,12 +162,26 @@ const faq: FaqItem[] = [
     answer:
       '[VALIDAR COM RESPONSAVEL JURIDICO] Tienes {guaranteeDays} días para conocer el ' +
       'contenido. Dentro de ese período, puedes solicitar el reembolso de acuerdo con las ' +
-      'condiciones de la plataforma de pago.',
+      'condiciones de Hotmart.',
     isPlaceholder: true,
   },
 ];
 
 export const landingPageContent: LandingPageContent = {
+  heroImage: {
+    src: '/brand/dra-sandra.webp',
+    alt: 'Dra. Sandra presentando El Secreto de la Insulina',
+    width: 1000,
+    height: 1250,
+  },
+  heroImageCaption: 'Dra. Sandra · Orientación educativa',
+  offerImage: {
+    src: '/brand/oferta-completa.webp',
+    alt: 'Programa Completo El Secreto de la Insulina',
+    width: 600,
+    height: 600,
+  },
+  proofStories,
   hero: {
     id: 'hero',
     heading:
@@ -139,13 +232,11 @@ export const landingPageContent: LandingPageContent = {
     heading: 'Historias compartidas',
     body:
       'Mujeres con edades, contextos y rutinas diferentes compartieron su evolución con el ' +
-      'proyecto: Maria (40 años, Medellín, Colombia), Christine (45 años, Utah, Estados ' +
-      'Unidos), Rosana (52 años, Río de Janeiro, Brasil), Joana (51 años, Rosario, Argentina) ' +
-      'y Camila (54 años, Cartagena, Colombia). Son experiencias individuales: los resultados ' +
-      'pueden variar de una persona a otra y no representan un resultado típico o garantizado. ' +
-      'Además, 87,4% de las mujeres que respondieron la evaluación dijeron reconocerse en al ' +
-      'menos dos de las señales descritas — este número representa identificación con las ' +
-      'señales, no una tasa de eficacia o resultado.',
+      'proyecto. Son experiencias individuales: los resultados pueden variar de una persona a ' +
+      'otra y no representan un resultado típico o garantizado. Además, 87,4% de las mujeres ' +
+      'que respondieron la evaluación dijeron reconocerse en al menos dos de las señales ' +
+      'descritas — este número representa identificación con las señales, no una tasa de ' +
+      'eficacia o resultado.',
     isPlaceholder: false,
   },
   offer: {
@@ -166,8 +257,7 @@ export const landingPageContent: LandingPageContent = {
     body:
       '[VALIDAR COM RESPONSAVEL JURIDICO] Puedes acceder al contenido y evaluarlo durante ' +
       '{guaranteeDays} días. Si dentro de ese período consideras que el programa no es para ' +
-      'ti, podrás solicitar el reembolso de acuerdo con las condiciones de la plataforma de ' +
-      'pago.',
+      'ti, podrás solicitar el reembolso de acuerdo con las condiciones de Hotmart.',
     isPlaceholder: true,
   },
   faqSection: {

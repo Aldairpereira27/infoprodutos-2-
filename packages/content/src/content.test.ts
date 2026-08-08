@@ -72,6 +72,19 @@ describe('content package - landing', () => {
     }
   });
 
+  it('marca toda evolucao individual como resultado nao tipico', () => {
+    expect(landingPageContent.proofStories.length).toBeGreaterThan(0);
+
+    for (const story of landingPageContent.proofStories) {
+      expect(story.caption).toMatch(/individual|pueden variar/i);
+
+      // Se a legenda cita "garantizado", tem que ser para negar.
+      if (/garantizad/i.test(story.caption)) {
+        expect(story.caption).toMatch(/\bno\b/i);
+      }
+    }
+  });
+
   it('exige revisao juridica em todos os documentos legais', () => {
     for (const doc of legalDocuments) {
       expect(doc.requiresLegalReview).toBe(true);

@@ -38,18 +38,52 @@ export interface LandingSectionContent extends PlaceholderMeta {
   ctaLabel?: string;
 }
 
+/** Imagem servida a partir de `apps/landing/public`. */
+export interface ContentImage {
+  /** Caminho absoluto a partir da raiz publica (ex.: `/brand/logo.webp`). */
+  src: string;
+  alt: string;
+  width: number;
+  height: number;
+}
+
+/**
+ * Evolucao individual compartilhada por uma participante. Nunca uma
+ * citacao textual: as paginas de origem trazem apenas imagens de
+ * antes/depois, entao inventar uma frase seria fabricar depoimento.
+ */
+export interface ProofStory extends PlaceholderMeta {
+  id: string;
+  name: string;
+  age: number;
+  location: string;
+  image: ContentImage;
+  /** Legenda exibida sob a imagem, sempre marcando o caso como individual. */
+  caption: string;
+}
+
 export interface LandingPageContent {
   hero: LandingSectionContent;
+  heroImage: ContentImage;
+  /** Assinatura editorial exibida junto da imagem do hero. */
+  heroImageCaption: string;
   systemOverview: LandingSectionContent;
   benefits: LandingSectionContent;
   bonusesSection: LandingSectionContent;
   proof: LandingSectionContent;
+  proofStories: ProofStory[];
   offer: LandingSectionContent;
+  offerImage: ContentImage;
   guarantee: LandingSectionContent;
   faqSection: LandingSectionContent;
   faq: FaqItem[];
   bonuses: BonusContent[];
   finalCta: LandingSectionContent;
+}
+
+export interface BrandAssets {
+  logo: ContentImage;
+  symbol: ContentImage;
 }
 
 export type TransactionalMessageId =
