@@ -177,6 +177,10 @@ pnpm build
 Para mudanças na landing page, rode também `pnpm test:e2e` e valide manualmente em viewport
 mobile (largura ≤ 400px) antes de considerar a tarefa concluída.
 
+Esses mesmos comandos rodam automaticamente no CI (`.github/workflows/ci.yml`) em todo push
+para `main` e em todo Pull Request contra `main` — mas isso não substitui rodá-los localmente
+antes de abrir o PR.
+
 ## 12. Manter a documentação atualizada
 
 Sempre que uma alteração mudar a arquitetura, os comandos disponíveis, a configuração

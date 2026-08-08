@@ -38,6 +38,26 @@ Ver `docs/ENVIRONMENT.md`. Todas as variáveis `NEXT_PUBLIC_*` marcadas como obr
 estar configuradas no ambiente de build/runtime, ou o build falhará com uma mensagem clara
 (ver `packages/config/src/env.ts`).
 
+## Integração contínua (CI)
+
+`.github/workflows/ci.yml` roda automaticamente em todo push para `main` e em todo Pull
+Request contra `main`:
+
+- **`quality`**: `pnpm lint`, `pnpm typecheck`, `pnpm test`, `pnpm build` — os mesmos comandos
+  de `AGENTS.md`, seção 11.
+- **`e2e`**: build de produção da landing + `pnpm test:e2e` (Playwright), incluindo o teste de
+  acessibilidade (`@axe-core/playwright`). O relatório do Playwright é anexado ao workflow run
+  quando algum teste falha.
+
+O CI usa apenas os valores de exemplo de `.env.example` (via `env:` do workflow) — nenhum
+segredo real é necessário nesta fase, já que nenhuma integração real (checkout, analytics,
+banco de dados) existe ainda. Quando essas integrações forem ativadas, os segredos reais devem
+ser configurados como *GitHub Actions secrets* do repositório, nunca hardcoded no workflow.
+
+O uso do GitHub Actions é específico da hospedagem do **código-fonte** (GitHub), não do
+**deploy da aplicação** — não conflita com a premissa de portabilidade de hospedagem acima, que
+trata de onde os apps Next.js rodam em produção.
+
 ## Domínios
 
 Não configurados nesta fase. Quando definidos, documentar aqui: domínio da landing page,
