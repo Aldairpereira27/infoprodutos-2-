@@ -1,0 +1,90 @@
+name: CI
+
+# Roda a cada push e a cada PR contra main - ver AGENTS.md, secao 11
+# ("Processo para validar mudancas") para o mesmo conjunto de comandos
+# executado localmente.
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+# Variaveis publicas usadas para build/e2e nesta pipeline. Nao sao segredos -
+# sao os mesmos valores de exemplo de .env.example (ver docs/ENVIRONMENT.md).
+# O CI nunca usa .env.local (gitignored) e nunca precisa de credenciais reais
+# para lint/typecheck/test/build, ja que nenhuma integracao real existe ainda.
+env:
+  NEXT_PUBLIC_APP_ENV: development
+  NEXT_PUBLIC_SITE_URL: http://localhost:3100
+  NEXT_PUBLIC_MEMBER_APP_URL: http://localhost:3101
+  NEXT_PUBLIC_DEFAULT_LOCALE: es-419
+  NEXT_PUBLIC_CHECKOUT_URL: https://checkout.example.com/el-secreto-de-la-insulina
+  NEXT_PUBLIC_OFFER_PRICE_AMOUNT: '590'
+  NEXT_PUBLIC_OFFER_CURRENCY: USD
+  NEXT_PUBLIC_ANALYTICS_DEBUG: 'false'
+
+jobs:
+  quality:
+    name: Lint, typecheck, unit tests, build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10.33.0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Lint
+        run: pnpm lint
+
+      - name: Typecheck
+        run: pnpm typecheck
+
+      - name: Unit tests
+        run: pnpm test
+
+      - name: Build
+        run: pnpm build
+
+  e2e:
+    name: End-to-end tests (landing)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10.33.0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Install Playwright browsers
+        run: pnpm --filter @el-secreto/landing exec playwright install --with-deps chromium
+
+      - name: Build landing (production)
+        run: pnpm --filter @el-secreto/landing build
+
+      - name: Run e2e tests
+        run: pnpm --filter @el-secreto/landing test:e2e
+
+      - name: Upload Playwright report on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-report
+          path: apps/landing/playwright-report/
+          retention-days: 7

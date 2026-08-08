@@ -104,8 +104,10 @@ pnpm test:e2e   # requer navegadores do Playwright instalados
   content scan do Tailwind (Tailwind v4 detecta automaticamente via `@import "tailwindcss"` +
   varredura do projeto — confirmar se novos pacotes de UI precisam ser adicionados
   explicitamente caso o Tailwind pare de detectar classes usadas apenas em `packages/ui`).
-- Nenhum CI (GitHub Actions etc.) foi configurado nesta fase — apenas execução manual dos
-  comandos acima.
+- CI configurado em `.github/workflows/ci.yml` (GitHub Actions): roda `lint`, `typecheck`,
+  `test` e `build` (job `quality`) e os testes e2e da landing, incluindo acessibilidade (job
+  `e2e`), em todo push para `main` e em todo PR contra `main`. Usa valores de exemplo de
+  `.env.example` via `env:` do workflow — nenhum segredo real é necessário nesta fase.
 - **Preço vigente: US$ 5,90**, confirmado pelo responsável pelo projeto em 2026-08-07. É o valor
   que `.env.example` já traz (`NEXT_PUBLIC_OFFER_PRICE_AMOUNT=590`), então nenhum ambiente
   precisa de ajuste. A landing page externa do produto

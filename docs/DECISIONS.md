@@ -5,6 +5,28 @@ topo. Nunca apague entradas existentes — apenas adicione.
 
 ---
 
+## 2026-08-08 — CI no GitHub Actions com dois jobs (`quality` e `e2e`), sem secrets nesta fase
+
+**Decisão:** `.github/workflows/ci.yml` roda em todo push/PR contra `main`, com dois jobs
+paralelos: `quality` (lint, typecheck, testes unitários, build) e `e2e` (build de produção da
+landing + Playwright, incluindo o teste de acessibilidade). Ambos usam apenas os valores de
+exemplo de `.env.example`, passados via `env:` do workflow — nenhum GitHub Actions secret foi
+configurado.
+
+**Motivo:** nesta fase nenhuma integração real (checkout, analytics, banco de dados) existe, e
+`packages/config` já valida a ausência de variáveis obrigatórias com mensagem clara — não há
+segredo real para o CI precisar. Separar `quality` de `e2e` em jobs distintos permite que
+falhas de acessibilidade/e2e não fiquem misturadas ao sinal mais rápido de lint/typecheck/build,
+e os dois rodam em paralelo (workers separados do GitHub Actions), sem aumentar o tempo total de
+CI.
+
+**Alternativas consideradas:** um único job sequencial (rejeitado — falha de e2e, mais lenta,
+bloquearia o sinal rápido de lint/typecheck mesmo quando independentes); usar segredos reais
+desde já para simular produção (rejeitado — não há integração real para testar, e commitaria a
+prática de segredos antes de existir necessidade real).
+
+---
+
 ## 2026-08-06 — `offer_view` disparado via `IntersectionObserver` observando por `id` de DOM
 
 **Decisão:** `OfferViewTracker` (`apps/landing/src/components/OfferViewTracker.tsx`) é um
